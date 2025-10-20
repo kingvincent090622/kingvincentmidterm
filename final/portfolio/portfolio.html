@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kingvincent Espacio | Portfolio — Elegant Balance (All features)</title>
+  <link rel="icon" href="518412786_1854099118871573_5445406352778251007_n.jpg" type="image/jpg">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===================================================================
+       Elegant Balance — upgraded single file portfolio
+       - cream <-> charcoal theme
+       - lazy-loading-ready images
+       - focus traps for modals
+       - subtle micro-animations
+    =================================================================== */
+    :root{
+      --cream:#F6F0E6;
+      --charcoal:#0F1113;
+      --muted-dark:#C9C6C2;
+      --muted-light:#475569;
+      --gold:#C9A34A;
+      --glass: rgba(255,255,255,0.72);
+      --glass-dark: rgba(15,15,20,0.6);
+      --max-width:1150px;
+      --radius:16px;
+      --card-radius:12px;
+      --trans-fast:200ms cubic-bezier(.2,.9,.2,1);
+      --trans-med:360ms cubic-bezier(.2,.9,.2,1);
+      --shadow: 0 10px 30px rgba(2,6,23,0.08);
+      --ui-font: "Inter","Poppins",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    }
+
+    /* LIGHT theme */
+    html { 
+      --bg: linear-gradient(135deg, var(--cream) 0%, #EDE8E1 30%, #F2ECE6 100%);
+      --panel-bg: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,248,246,0.95));
+      --text: var(--charcoal);
+      --muted: var(--muted-light);
+      --card-bg: rgba(255,255,255,0.9);
+      --glass-surface: rgba(255,255,255,0.85);
+      --logo-color: var(--charcoal);
+      --accent: var(--gold);
+      color-scheme: light;
+    }
+
+    /* DARK theme toggled via html.dark */
+    html.dark {
+      --bg: linear-gradient(135deg, #0b0b0b 0%, #111213 50%, var(--charcoal) 100%);
+      --panel-bg: linear-gradient(180deg, rgba(10,10,12,0.88), rgba(6,6,8,0.95));
+      --text: #EEE;
+      --muted: var(--muted-dark);
+      --card-bg: rgba(15,15,15,0.92);
+      --glass-surface: rgba(12,12,12,0.65);
+      --logo-color: #fff;
+      --accent: #9b5de5;
+      color-scheme: dark;
+    }
+
+    /* Base reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:var(--ui-font);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+      min-height:100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    /* layout container */
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    /* HEADER */
+    header{
+      position:fixed;left:0;right:0;top:18px;z-index:1200;pointer-events:auto;
+      display:flex;justify-content:center;
+    }
+    .nav-inner{
+      width:100%;max-width:var(--max-width);
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;padding:10px 18px;border-radius:18px;
+      background:var(--panel-bg);backdrop-filter: blur(6px);
+      box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.04);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo-mark{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:var(--glass-surface);background:linear-gradient(135deg,var(--charcoal),#37383A)}
+    .brand h1{font-size:0.98rem;margin:0;color:var(--logo-color);letter-spacing:0.2px}
+    .brand .sub{font-size:0.75rem;color:var(--muted);margin-top:2px}
+
+    nav ul{display:flex;gap:18px;align-items:center;list-style:none}
+    nav a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;transition:transform var(--trans-fast)}
+    nav a:hover, nav a.active{color:var(--accent);transform:translateY(-2px)}
+    nav a.small{font-weight:500;font-size:0.95rem;color:var(--muted)}
+
+    .top-cta{display:flex;gap:10px;align-items:center}
+    .btn-gold{background:linear-gradient(90deg,var(--accent), #E7C774); color:var(--logo-color); padding:8px 14px;border-radius:12px;text-decoration:none;font-weight:700; box-shadow:0 10px 28px rgba(0,0,0,0.08); border:1px solid rgba(255,255,255,0.06)}
+    .btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px 12px;border-radius:12px;color:var(--muted);font-weight:600}
+
+    /* controls */
+    .controls { display:flex; gap:10px; align-items:center }
+    .icon-btn{background:transparent;border:0;padding:8px;border-radius:10px;cursor:pointer;color:var(--muted);font-size:1.05rem}
+    .icon-btn:focus{outline:2px solid rgba(0,0,0,0.06)}
+
+    /* HERO */
+    .hero{min-height:92vh;display:grid;align-items:center;padding-top:30px}
+    .hero-inner{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:center;max-width:var(--max-width);margin:0 auto;padding:40px;background:var(--panel-bg);border-radius:20px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.03);overflow:visible}
+    .hero-left h2{font-size:2.1rem;margin-bottom:12px;color:var(--logo-color);line-height:1.05}
+    .hero-left p{color:var(--muted);max-width:58ch}
+    .cta-row{margin-top:18px;display:flex;gap:12px;align-items:center}
+    .avatar{justify-self:center}
+    .avatar img{width:320px;height:320px;object-fit:cover;border-radius:999px;border:6px solid var(--glass-surface);box-shadow:0 18px 40px rgba(16,16,18,0.06);cursor:pointer;transition:transform .45s var(--trans-med)}
+    .avatar img:hover{transform:scale(1.02)}
+
+    /* ABOUT */
+    section{padding:72px 24px}
+    .grid{display:grid;grid-template-columns:360px 1fr;gap:32px;align-items:start;max-width:var(--max-width);margin:0 auto}
+    .card{background:var(--card-bg);padding:22px;border-radius:var(--radius);box-shadow:0 12px 36px rgba(2,6,23,0.06);border:1px solid rgba(0,0,0,0.04)}
+    .profile-card{height:420px;position:relative;overflow:hidden;cursor:pointer}
+    .profile-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 650ms ease,transform 600ms ease;border-radius:12px}
+    .profile-card img{opacity:0;transform:scale(1.02)}
+    .profile-card img.active{opacity:1;transform:scale(1)}
+    .about-text h3{font-size:1.2rem;margin-bottom:6px;color:var(--logo-color);letter-spacing:0.6px}
+    .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .info-item{background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.88));padding:14px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);color:var(--muted)}
+
+    /* PROJECTS */
+    .projects{padding:36px 0}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .proj{background:var(--card-bg);border-radius:14px;overflow:hidden;border:1px solid rgba(12,12,12,0.04);cursor:pointer;transition:transform .28s}
+    .proj:hover{transform:translateY(-6px)}
+    .proj img{width:100%;height:180px;object-fit:cover;display:block;transition:transform 420ms ease}
+    .proj .meta{padding:14px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.03);font-size:0.8rem;margin:6px 6px 0 0;color:var(--muted)}
+
+    /* ACTIVITIES */
+    .activities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+    .activity{padding:18px;border-radius:12px;background:var(--card-bg);border:1px solid rgba(0,0,0,0.035);cursor:pointer;transition:transform .18s}
+    .activity:hover{transform:translateY(-4px)}
+
+    /* Modal: gallery */
+    .modal{position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.8), rgba(2,6,23,0.92));display:none;align-items:center;justify-content:center;padding:26px;z-index:120}
+    .modal .box{max-width:1100px;width:100%;border-radius:12px;overflow:hidden;background:#0b0b0b;display:flex;flex-direction:column}
+    .modal img{width:100%;height:70vh;object-fit:contain;background:#0b0b0b}
+    .modal .controls{display:flex;justify-content:space-between;padding:10px 12px;background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.08))}
+    .modal .controls button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff;padding:8px 12px;border-radius:8px;cursor:pointer}
+
+    /* Activity iframe modal */
+    .iframe-modal{position:fixed;inset:0;background:rgba(2,6,23,0.7);display:none;align-items:center;justify-content:center;padding:24px;z-index:110}
+    .iframe-inner{width:100%;max-width:1000px;height:82vh;background:var(--card-bg);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+    .iframe-inner .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.02))}
+    .iframe-inner iframe{flex:1;border:0;background:#fff}
+
+    /* Contact */
+    .contact-card{display:grid;grid-template-columns:1fr 320px;gap:22px}
+    form{display:flex;flex-direction:column;gap:12px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:transparent;color:var(--text)}
+    .socials{display:flex;gap:12px;align-items:center}
+
+    /* Preloader */
+    #preloader{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9999}
+    .yin-yang{width:70px;height:70px;border-radius:50%;position:relative;border:3px solid var(--charcoal);background:linear-gradient(180deg,#fff 50%, #0b0b0b 50%);animation:spin 1.7s linear infinite}
+    .yin-yang::before,.yin-yang::after{content:'';position:absolute;width:34px;height:34px;border-radius:50%;left:50%;transform:translateX(-50%)}
+    .yin-yang::before{top:6px;background:#0b0b0b}
+    .yin-yang::after{bottom:6px;background:#fff}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero-inner{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .contact-card{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      nav ul{display:none}
+      .hamb{display:inline-flex}
+      .logo-mark{width:40px;height:40px}
+      .avatar img{width:220px;height:220px}
+    }
+
+    .muted{color:var(--muted)}
+    footer{padding:28px;text-align:center;color:var(--muted);margin-top:40px}
+
+    /* small utility */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <!-- PRELOADER -->
+  <div id="preloader" aria-hidden="true"><div class="yin-yang" aria-hidden="true"></div></div>
+
+  <!-- NAV -->
+  <header>
+    <div class="nav-inner" role="navigation" aria-label="Main navigation">
+      <div class="brand" style="gap:10px">
+        <div class="logo-mark" aria-hidden="true">KE</div>
+        <div>
+          <h1 style="margin:0;font-size:0.95rem">Kingvincent Espacio</h1>
+          <div class="sub" style="margin-top:2px;font-size:0.75rem">C# Developer · Web Designer</div>
+        </div>
+      </div>
+
+      <nav aria-label="Site sections">
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#activities">Activities</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="top-cta" role="group" aria-label="Top actions">
+        <a class="btn-outline" href="Screenshot 2025-10-12 180133.png" target="_blank" rel="noopener">📄 CV</a>
+        <a class="btn-gold" href="#projects">View Work</a>
+
+        <div class="controls" role="group" aria-label="Theme and menu">
+          <button id="themeToggle" class="icon-btn" title="Toggle dark / light theme" aria-pressed="true">🌙</button>
+          <button id="menuToggle" class="icon-btn hamb" aria-expanded="false" title="Open menu" style="display:none">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero" aria-labelledby="home-title">
+      <div class="hero-inner" role="region" aria-label="Hero">
+        <div class="hero-left">
+          <h2 id="home-title">Hello — I’m <strong style="color:var(--accent)">Kingvincent Espacio</strong></h2>
+          <p class="muted">I’m a student developer and designer who loves creating desktop and web applications with clean interfaces and engaging interactions. I blend code with creativity — from building C# applications and web systems to crafting thoughtful visuals and designs.</p>
+          <div class="cta-row">
+            <a class="btn-gold" href="#contact">Let’s Collaborate</a>
+            <a class="btn-outline" href="#projects">See Projects</a>
+          </div>
+          <div style="margin-top:18px;color:var(--muted);font-size:0.95rem">Based in Digos City, Philippines · Open to freelance & part-time</div>
+        </div>
+
+        <div class="avatar" title="Click to view profile images">
+          <img id="mainAvatar" src="kingg.jpg" alt="Avatar / Kingvincent" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="wrap" aria-labelledby="about-title">
+      <div class="grid">
+        <div class="card profile-card" id="profileCard" aria-label="Profile images (click to open gallery)">
+          <img src="484789204_1199408248519589_8934145981946392203_n.jpg" class="active" alt="profile 1" loading="lazy">
+          <img src="491937137_1222570909536656_8442866707755912361_n.jpg" alt="profile 2" loading="lazy">
+          <img src="492373357_1222570796203334_2381537301736379932_n.jpg" alt="profile 3" loading="lazy">
+        </div>
+
+        <div class="card about-text" id="about-text">
+          <h3 id="about-title">About Me</h3>
+          <p class="muted">I’m <strong>Kingvincent Espacio</strong>,
+             a student developer and web design enthusiast passionate about combining creativity and logic to craft engaging digital experiences.
+              I specialize in building desktop applications, responsive websites,
+             and visual designs with a strong focus on functionality, usability, and aesthetic quality.</p>
+
+          <div class="info-grid" style="margin-top:18px">
+            <div class="info-item">
+              <strong>Contact</strong>
+              <div class="muted" style="margin-top:8px">Digos City, Philippines · kingvincent@example.com · +63 912 345 6789</div>
+            </div>
+            <div class="info-item">
+              <strong>Experience</strong>
+              <div class="muted" style="margin-top:8px">Desktop apps (C# / WinForms), Web (HTML/CSS/JS/PHP), Database (MySQL)</div>
+            </div>
+            <div class="info-item">
+              <strong>Education</strong>
+              <div class="muted" style="margin-top:8px">BSIT — Davao Del Sur State College · Expected 2027</div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px">
+            <a class="btn-outline" href="Screenshot 2025-10-12 180133.png" target="_blank" rel="noopener">📄 View CV</a>
+            <a class="btn-gold" href="#projects">Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="wrap projects" aria-labelledby="projects-title">
+      <h3 id="projects-title" style="margin-bottom:12px">Projects</h3>
+      <p class="muted" style="margin-bottom:18px">Selected works — desktop apps, web systems, and graphic design pieces.</p>
+
+      <div class="projects-grid" id="projectsGrid">
+        <div class="proj" data-images='["Penaflorida_Activity 3.png"]' tabindex="0" aria-label="Sale Poster — open gallery">
+          <img src="Penaflorida_Activity 3.png" alt="Sale Poster" loading="lazy">
+          <div class="meta">
+            <h4 style="margin:0">Sale Poster</h4>
+            <p class="muted">Digital poster made in Photoshop focusing on color & hierarchy.</p>
+            <div style="margin-top:8px"><span class="tag">Photoshop</span><span class="tag">Branding</span></div>
+          </div>
+        </div>
+
+        <div class="proj" data-images='["494822859_1063611312333686_8694938837320913019_n.png","553818988_1380079026868155_7246020472581232030_n.png","557442834_826557699932625_24792491329846743_n.png","565499464_1274357157839476_6532923159125741722_n.png","565502243_1477993973671500_2045453659294166886_n.png","566045865_1319140623289549_6018599814930435851_n.png"]' tabindex="0" aria-label="Supermarket Management System — open gallery">
+          <img src="494822859_1063611312333686_8694938837320913019_n.png" alt="Supermarket App" loading="lazy">
+          <div class="meta">
+            <h4 style="margin:0">Supermarket Management System</h4>
+            <p class="muted">C# WinForms app for sales, inventory, and daily reports.</p>
+            <div style="margin-top:8px"><span class="tag">C#</span><span class="tag">SQL</span><span class="tag">WinForms</span></div>
+          </div>
+        </div>
+
+        <div class="proj" data-images='["Screenshot 2025-10-12 170411.png","Screenshot 2025-09-29 174701.png"]' tabindex="0" aria-label="DSSC Lost & Found — open gallery">
+          <img src="Screenshot 2025-10-12 170411.png" alt="DSSC Lost and Found" loading="lazy">
+          <div class="meta">
+            <h4 style="margin:0">DSSC Lost & Found System</h4>
+            <p class="muted">Web-based system for reporting and tracking lost items (PHP/MySQL).</p>
+            <div style="margin-top:8px"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JS</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section id="activities" class="wrap" aria-labelledby="activities-title">
+      <h3 id="activities-title">Activities</h3>
+      <p class="muted">Click an activity to test it in an iframe (local files or relative links).</p>
+
+      <div class="activities-grid" style="margin-top:12px">
+        <div class="activity" data-url="activity1.html" tabindex="0"><strong>Activity 1</strong><div class="muted">Card Hover Effects</div></div>
+        <div class="activity" data-url="activity2.html" tabindex="0"><strong>Activity 2</strong><div class="muted">Button Hover</div></div>
+        <div class="activity" data-url="activity3.html" tabindex="0"><strong>Activity 3</strong><div class="muted">Dark Mode</div></div>
+        <div class="activity" data-url="activity4.html" tabindex="0"><strong>Activity 4</strong><div class="muted">Change Text</div></div>
+        <div class="activity" data-url="activity5.html" tabindex="0"><strong>Activity 5</strong><div class="muted">Add / Highlight / Remove Items</div></div>
+      </div>
+
+      <!-- iframe modal -->
+      <div class="iframe-modal" id="activity-modal" aria-hidden="true">
+        <div class="iframe-inner" role="dialog" aria-label="Activity preview">
+          <div class="bar">
+            <div style="font-weight:700;padding-left:12px">Activity Preview</div>
+            <div style="display:flex;gap:10px;padding-right:12px">
+              <button id="activity-close" class="icon-btn" aria-label="Close preview">✕</button>
+            </div>
+          </div>
+          <iframe id="activity-frame" src="" title="Activity preview"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap" aria-labelledby="contact-title">
+      <h3 id="contact-title">Contact</h3>
+      <p class="muted">If you’d like to collaborate or ask a question, send me a message below.</p>
+
+      <div class="card contact-card" style="margin-top:18px">
+        <!--
+          To make the form send real emails:
+          1) Create a Formspree form at https://formspree.io/
+          2) Replace data-action value below with the endpoint (e.g. https://formspree.io/f/abcdxyz)
+             OR replace form action="" with your backend endpoint.
+        -->
+        <form id="contactForm" action="#" method="post" data-action="https://formspree.io/f/yourFormID" aria-label="Contact form">
+          <input id="cf-name" type="text" name="name" placeholder="Your name" required>
+          <input id="cf-email" type="email" name="email" placeholder="Your email" required>
+          <textarea id="cf-message" name="message" rows="6" placeholder="Your message" required></textarea>
+          <button class="btn-gold" type="submit">Send Message</button>
+          <div id="formStatus" role="status" aria-live="polite" style="display:none;margin-top:8px"></div>
+        </form>
+
+        <div style="padding:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-content:center">
+          <div><strong>Connect</strong></div>
+          <div class="muted">kingvincent@example.com · +63 912 345 6789</div>
+          <div class="socials">
+            <a href="https://github.com/kingvincent090622" class="muted">GitHub</a> · <a href="https://www.facebook.com/kingvincentespacio06" class="muted">Facebook</a> · <a href="https://twitter.com/kingvincent090622" class="muted">Twitter</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Kingvincent Espacio — Designed with Elegant Balance
+  </footer>
+
+  <!-- IMAGE MODAL (gallery for projects & profile) -->
+  <div class="modal" id="imageModal" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <div class="box" role="document">
+      <img id="modalImage" src="" alt="Preview image" loading="eager">
+      <div class="controls" role="toolbar" aria-label="Image navigation">
+        <button id="prev" aria-label="Previous image">◀ Prev</button>
+        <div style="display:flex;gap:8px">
+          <button id="closeImage" aria-label="Close image viewer">Close</button>
+        </div>
+        <button id="next" aria-label="Next image">Next ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===============================
+       All interactive JS (single file)
+       - theme toggle (persist)
+       - mobile menu
+       - modals with focus-trap
+       - lazy image fallbacks
+       - contact form -> Formspree optional
+       - scroll reveal + avatar tilt
+    =============================== */
+
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Preloader hide
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const pre = $('#preloader');
+        if (pre) pre.style.display = 'none';
+      }, 650);
+    });
+
+    // THEME: init & toggle (persist in localStorage)
+    (function themeInit() {
+      const html = document.documentElement;
+      const btn = $('#themeToggle');
+      const saved = localStorage.getItem('kv_theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+
+      if (saved === 'light' || (!saved && prefersLight)) {
+        html.classList.remove('dark');
+        btn.textContent = '☀️';
+        btn.setAttribute('aria-pressed', 'true');
+      } else {
+        html.classList.add('dark');
+        btn.textContent = '🌙';
+        btn.setAttribute('aria-pressed', 'false');
+      }
+
+      btn.addEventListener('click', function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        this.textContent = isDark ? '🌙' : '☀️';
+        this.setAttribute('aria-pressed', isDark ? 'false' : 'true');
+        localStorage.setItem('kv_theme', isDark ? 'dark' : 'light');
+      });
+    })();
+
+    // RESPONSIVE MENU
+    (function responsiveMenu() {
+      const menuToggle = $('#menuToggle');
+      const navList = $('nav ul');
+      function refresh() {
+        const small = window.matchMedia('(max-width:720px)').matches;
+        if (small) {
+          menuToggle.style.display = 'inline-flex';
+          menuToggle.setAttribute('aria-expanded', 'false');
+          navList.style.display = 'none';
+          menuToggle.addEventListener('click', toggleMenu);
+        } else {
+          menuToggle.style.display = 'none';
+          navList.style.display = '';
+          navList.classList.remove('open');
+          menuToggle.removeEventListener('click', toggleMenu);
+        }
+      }
+      function toggleMenu() {
+        const open = navList.classList.toggle('open');
+        navList.style.display = open ? 'flex' : 'none';
+        navList.style.flexDirection = open ? 'column' : '';
+        navList.style.gap = open ? '12px' : '';
+        navList.style.background = open ? 'var(--panel-bg)' : '';
+        navList.style.padding = open ? '8px' : '';
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      window.addEventListener('resize', refresh);
+      refresh();
+    })();
+
+    // SCROLL + NAV ACTIVE
+    (function navScroll() {
+      const links = $$('nav a');
+      links.forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          links.forEach(x => x.classList.remove('active'));
+          a.classList.add('active');
+          const t = document.querySelector(a.getAttribute('href'));
+          if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // set active on scroll
+      const sections = $$('main section[id]');
+      function onScroll() {
+        const offset = window.innerHeight * 0.35;
+        sections.forEach(sec => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= offset && rect.bottom >= offset / 2) {
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${sec.id}`));
+          }
+        });
+      }
+      window.addEventListener('scroll', onScroll);
+      onScroll();
+    })();
+
+    // PROFILE slideshow (card) — keeps the images rotating
+    (function profileSlideshow() {
+      const profiles = $$('#profileCard img');
+      if (!profiles.length) return;
+      let idx = 0;
+      profiles.forEach((p, i) => {
+        p.style.opacity = i === 0 ? 1 : 0;
+        if (i === 0) p.classList.add('active');
+      });
+      setInterval(() => {
+        profiles[idx].classList.remove('active');
+        profiles[idx].style.opacity = 0;
+        idx = (idx + 1) % profiles.length;
+        profiles[idx].classList.add('active');
+        profiles[idx].style.opacity = 1;
+      }, 3200);
+    })();
+
+    // Avatar tilt (mouse move)
+   (function avatarTilt() {
+  const av = $('#mainAvatar');
+  if (!av) return;
+  const container = av.closest('.avatar');
+  container.addEventListener('mousemove', (e) => {
+    const rect = container.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    av.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.03)`;
+  });
+  container.addEventListener('mouseleave', () => {
+    av.style.transform = 'rotateY(0) rotateX(0) scale(1)';
+  });
+})();
+
+    // IMAGE GALLERY modal (for projects & profile)
+    (function galleryModal() {
+      const modal = $('#imageModal');
+      const modalImg = $('#modalImage');
+      const closeBtn = $('#closeImage');
+      const nextBtn = $('#next');
+      const prevBtn = $('#prev');
+      let imgs = [];
+      let idx = 0;
+
+      function openGallery(list, start = 0) {
+        imgs = list.slice();
+        idx = start % imgs.length;
+        modalImg.src = imgs[idx];
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+        trapFocus(modal); // enable focus trap
+        closeBtn.focus();
+      }
+
+      // open profile images by clicking profile-card or avatar
+      const profileCard = $('#profileCard');
+      const mainAvatar = $('#mainAvatar');
+      [profileCard, mainAvatar].forEach(el => {
+        if (!el) return;
+        el.addEventListener('click', () => {
+          const list = $$('#profileCard img').map(i => i.src).filter(Boolean);
+          if (list.length) openGallery(list, 0);
+        });
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+      });
+
+      // open projects
+      $$('.proj').forEach(p => {
+        p.addEventListener('click', () => {
+          try {
+            const list = JSON.parse(p.getAttribute('data-images') || '[]');
+            if (Array.isArray(list) && list.length) openGallery(list, 0);
+          } catch (err) { console.warn('Invalid data-images', err) }
+        });
+        p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.click(); } });
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      nextBtn.addEventListener('click', () => { if (!imgs.length) return; idx = (idx + 1) % imgs.length; modalImg.src = imgs[idx]; });
+      prevBtn.addEventListener('click', () => { if (!imgs.length) return; idx = (idx - 1 + imgs.length) % imgs.length; modalImg.src = imgs[idx]; });
+
+      // close on outside click
+      window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      // keyboard nav
+      window.addEventListener('keydown', (e) => {
+        if (modal.style.display === 'flex') {
+          if (e.key === 'Escape') closeModal();
+          if (e.key === 'ArrowRight') nextBtn.click();
+          if (e.key === 'ArrowLeft') prevBtn.click();
+        }
+      });
+
+      function closeModal() {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+        modalImg.src = '';
+        imgs = [];
+        idx = 0;
+        releaseFocusTrap();
+      }
+
+      // focus trap implementation (simple)
+      let focusTrapElem = null;
+      function trapFocus(container) {
+        releaseFocusTrap();
+        const focusable = container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        function keyHandler(e) {
+          if (e.key === 'Tab') {
+            if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
+            else { if (document.activeElement === last) { e.preventDefault(); first.focus(); } }
+          } else if (e.key === 'Escape') { closeModal(); }
+        }
+        focusTrapElem = { keyHandler };
+        document.addEventListener('keydown', keyHandler);
+      }
+      function releaseFocusTrap() { if (focusTrapElem) { document.removeEventListener('keydown', focusTrapElem.keyHandler); focusTrapElem = null; } }
+    })();
+
+    // Activities iframe modal
+    (function activitiesModal() {
+      const activityCards = $$('.activity');
+      const activityModal = $('#activity-modal');
+      const iframe = $('#activity-frame');
+      const closeBtn = $('#activity-close');
+
+      activityCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const url = card.getAttribute('data-url');
+          if (!url) return;
+          iframe.src = url;
+          activityModal.style.display = 'flex';
+          activityModal.setAttribute('aria-hidden', 'false');
+          trapFocus(activityModal);
+          closeBtn.focus();
+        });
+        card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
+      });
+
+      closeBtn.addEventListener('click', close);
+      activityModal.addEventListener('click', (e) => { if (e.target === activityModal) close(); });
+
+      window.addEventListener('keydown', (e) => { if (activityModal.style.display === 'flex' && e.key === 'Escape') close(); });
+
+      // focus trap for iframe modal (simple)
+      let trapObj;
+      function trapFocus(container) {
+        releaseFocusTrap();
+        const focusable = container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        function keyHandler(e) {
+          if (e.key === 'Tab') {
+            if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
+            else { if (document.activeElement === last) { e.preventDefault(); first.focus(); } }
+          } else if (e.key === 'Escape') { close(); }
+        }
+        trapObj = { keyHandler };
+        document.addEventListener('keydown', keyHandler);
+      }
+      function releaseFocusTrap() { if (trapObj) { document.removeEventListener('keydown', trapObj.keyHandler); trapObj = null; } }
+
+      function close() {
+        activityModal.style.display = 'none';
+        iframe.src = '';
+        activityModal.setAttribute('aria-hidden', 'true');
+        releaseFocusTrap();
+      }
+    })();
+
+    // Contact form: client validation + optional Formspree submit
+    (function contactForm() {
+      const form = $('#contactForm');
+      if (!form) return;
+      const status = $('#formStatus');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        status.style.display = 'none';
+        const name = $('#cf-name').value.trim();
+        const email = $('#cf-email').value.trim();
+        const message = $('#cf-message').value.trim();
+        if (!name || !email || !message) { showStatus('Please fill in all fields.', false); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showStatus('Please enter a valid email address.', false); return; }
+
+        // If user provided Formspree endpoint in data-action, use it
+        const endpoint = form.dataset.action || '';
+        if (endpoint && !endpoint.includes('yourFormID')) {
+          try {
+            const payload = new FormData(form);
+            const resp = await fetch(endpoint, { method: 'POST', body: payload, headers: { 'Accept': 'application/json' } });
+            if (resp.ok) {
+              form.reset();
+              showStatus('Thanks — your message was sent!', true);
+            } else {
+              const data = await resp.json().catch(() => ({}));
+              showStatus(data.error || 'Submission failed. Try again later.', false);
+            }
+          } catch (err) {
+            console.error(err);
+            showStatus('Network error — unable to send message. Try mailto link.', false);
+          }
+        } else {
+          // fallback: open mail client and show demo status
+          const mailto = `mailto:kingvincent@example.com?subject=${encodeURIComponent('Portfolio contact from ' + name)}&body=${encodeURIComponent(message + '\n\nContact email: ' + email)}`;
+          showStatus('Demo: form not connected. Opening email client as fallback.', true);
+          setTimeout(() => { window.location.href = mailto; }, 800);
+        }
+      });
+
+      function showStatus(text, ok) {
+        status.style.display = 'block';
+        status.textContent = text;
+        status.style.color = ok ? 'lightgreen' : '#ffb3b3';
+        if (ok) setTimeout(() => status.style.display = 'none', 4200);
+      }
+    })();
+
+    // Scroll reveal (IntersectionObserver)
+    (function scrollReveal() {
+      const els = $$('.card, .proj, .activity, .hero-left');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(ent => {
+          if (ent.isIntersecting) {
+            ent.target.style.transition = 'opacity 650ms var(--trans-med), transform 650ms var(--trans-med)';
+            ent.target.style.opacity = 1;
+            ent.target.style.transform = 'translateY(0)';
+            obs.unobserve(ent.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(el => {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(10px)';
+        obs.observe(el);
+      });
+    })();
+
+    // Image error fallback
+    (function imageFallbacks() {
+      $$('img').forEach(img => {
+        img.addEventListener('error', () => {
+          img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="100%" height="100%" fill="#222"/><text x="50%" y="50%" fill="#fff" font-size="20" font-family="Arial" dominant-baseline="middle" text-anchor="middle">Image missing</text></svg>');
+        });
+      });
+    })();
+
+    /* Accessibility note: focus trap added inside modals. For full accessibility add ARIA live regions for dynamic content as needed. */
+
+  </script>
+</body>
+</html>
